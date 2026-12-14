@@ -174,7 +174,7 @@ def test_main_com_os_dados_reais(monkeypatch, capsys):
     saida = capsys.readouterr().out
     assert "Atendidos: 940" in saida
     assert "Não atendidos: 60" in saida
-    os.remove(os.path.join(PASTA_DO_PROJETO, "dados", "nao_atendidos.csv"))
+    assert os.path.exists(os.path.join(PASTA_DO_PROJETO, "dados", "nao_atendidos.csv"))
 
 
 def test_main_com_arquivo_inexistente(monkeypatch, capsys):
